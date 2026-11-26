@@ -60,6 +60,7 @@ window.__ModuleLoader__.load({
       'field.command': '命令',
       'field.commandPlaceholder': '例如：uptime && df -h',
       'field.path': '目录',
+      'field.timeout': '超时',
       'label.fingerprint': '主机密钥',
       'label.auth': '认证',
       'label.endpoint': '地址',
@@ -74,6 +75,8 @@ window.__ModuleLoader__.load({
       'label.stderr': '错误输出',
       'label.noOutput': '（无输出）',
       'label.latency': '{ms} 毫秒',
+      'time.seconds': '{n} 秒',
+      'time.minutes': '{n} 分钟',
       'status.ok': '已连接',
       'status.connecting': '正在连接…',
       'status.failed': '连接失败',
@@ -84,6 +87,7 @@ window.__ModuleLoader__.load({
       'files.size': '大小',
       'files.modified': '修改时间',
       'files.notLoaded': '输入目录后读取文件列表。',
+      'files.truncated': '目录条目较多，仅显示前 {count} 项；完整内容请用命令查看。',
       'dialog.addTitle': '添加服务器',
       'dialog.editTitle': '编辑服务器',
       'dialog.deleteTitle': '删除服务器',
@@ -103,6 +107,8 @@ window.__ModuleLoader__.load({
       'msg.removeFailed': '删除失败',
       'msg.execFailed': '命令执行失败',
       'msg.listFailed': '目录读取失败',
+      'msg.removedSecretFailed': '服务器已删除，但保存的密码/口令未能删除（{code}）。可到凭据存储中手动清理。',
+      'msg.clearSecretFailed': '服务器已保存，但清除已保存的密码/口令失败（{code}）。',
       'msg.authExpired': '登录状态已失效，请刷新页面后重试',
       'msg.apiUnavailable': '插件接口不可用，请在插件设置中确认「远程服务器」已启用',
       'msg.network': '无法连接本机服务',
@@ -160,6 +166,7 @@ window.__ModuleLoader__.load({
       'field.command': 'Command',
       'field.commandPlaceholder': 'e.g. uptime && df -h',
       'field.path': 'Directory',
+      'field.timeout': 'Timeout',
       'label.fingerprint': 'Host key',
       'label.auth': 'Auth',
       'label.endpoint': 'Address',
@@ -174,6 +181,8 @@ window.__ModuleLoader__.load({
       'label.stderr': 'stderr',
       'label.noOutput': '(no output)',
       'label.latency': '{ms} ms',
+      'time.seconds': '{n} s',
+      'time.minutes': '{n} min',
       'status.ok': 'Connected',
       'status.connecting': 'Connecting…',
       'status.failed': 'Connection failed',
@@ -184,6 +193,7 @@ window.__ModuleLoader__.load({
       'files.size': 'Size',
       'files.modified': 'Modified',
       'files.notLoaded': 'Enter a directory and list its files.',
+      'files.truncated': 'The directory has more entries; showing the first {count} only. Use a command for the full listing.',
       'dialog.addTitle': 'Add server',
       'dialog.editTitle': 'Edit server',
       'dialog.deleteTitle': 'Delete server',
@@ -203,6 +213,8 @@ window.__ModuleLoader__.load({
       'msg.removeFailed': 'Could not delete',
       'msg.execFailed': 'The command failed',
       'msg.listFailed': 'Could not read the directory',
+      'msg.removedSecretFailed': 'The server was deleted, but its saved password or passphrase could not be removed ({code}). You can clean it up in the credential store.',
+      'msg.clearSecretFailed': 'The server was saved, but clearing its stored password or passphrase failed ({code}).',
       'msg.authExpired': 'The session expired; reload the page and try again',
       'msg.apiUnavailable': 'The plugin route is unavailable; check that "Remote servers" is enabled in plugin settings',
       'msg.network': 'Cannot reach the local service',
@@ -357,6 +369,7 @@ window.__ModuleLoader__.load({
       font-size: 12.5px; border: 0.5px solid var(--dsw-alias-border-l2); background: var(--dsw-alias-bg-layer-1); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22); }
     .dsh-ssh-toast[data-tone="success"] { border-color: color-mix(in srgb, var(--dsw-alias-state-success-primary) 55%, transparent); }
     .dsh-ssh-toast[data-tone="error"] { border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 55%, transparent); }
+    .dsh-ssh-toast[data-tone="warn"] { border-color: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 55%, transparent); }
     @media (prefers-reduced-motion: reduce) {
       .dsh-ssh-server, .dsh-ssh-btn, .dsh-ssh-segment button,
       .dsh-ssh-input, .dsh-ssh-textarea, .dsh-ssh-select { transition: none; }
@@ -745,10 +758,25 @@ window.__ModuleLoader__.load({
                       : null))))
     }
 
+    /** Panel command timeout choices; the largest equals the Host's maximum. */
+    const TIMEOUT_OPTIONS = [15_000, 30_000, 60_000, 120_000, 300_000]
+
+    /**
+     * Render one timeout choice for the selector.
+     * @param {(key: string, vars?: object) => string} t - translator.
+     * @param {number} ms - milliseconds.
+     * @returns {string} the localized duration.
+     */
+    function formatTimeout(t, ms) {
+      if (ms % 60_000 === 0) return t('time.minutes', { n: ms / 60_000 })
+      return t('time.seconds', { n: Math.round(ms / 1000) })
+    }
+
     /** The command runner card. */
     function CommandCard(props) {
       const { server, t } = props
       const [command, setCommand] = React.useState('')
+      const [timeoutMs, setTimeoutMs] = React.useState(60_000)
       const [running, setRunning] = React.useState(false)
       const [result, setResult] = React.useState(null)
       const [failure, setFailure] = React.useState(null)
@@ -758,7 +786,7 @@ window.__ModuleLoader__.load({
         setResult(null)
         setFailure(null)
         try {
-          setResult(await request('exec', { id: server.id, command }))
+          setResult(await request('exec', { id: server.id, command, timeoutMs }))
         } catch (error) {
           setFailure(apiMessage(error, t))
         } finally {
@@ -784,6 +812,17 @@ window.__ModuleLoader__.load({
             }
           },
         }),
+        h('div', { className: 'dsh-ssh-row-actions', style: { marginTop: 8, justifyContent: 'flex-start' } },
+          h('label', { className: 'dsh-ssh-hint', style: { display: 'inline-flex', alignItems: 'center', gap: 6 } },
+            h('span', null, t('field.timeout')),
+            h('select', {
+              className: 'dsh-ssh-select',
+              style: { width: 108, height: 28, fontSize: 12, paddingRight: 28 },
+              value: String(timeoutMs),
+              disabled: running,
+              'aria-label': t('field.timeout'),
+              onChange: (event) => setTimeoutMs(Number(event.target.value)),
+            }, TIMEOUT_OPTIONS.map((value) => h('option', { key: value, value: String(value) }, formatTimeout(t, value)))))),
         failure === null ? null : h('div', { className: 'dsh-ssh-banner', style: { marginTop: 10 } }, h('div', { className: 'dsh-ssh-banner-text' }, failure)),
         result === null ? null : h('div', null,
           h('div', { className: 'dsh-ssh-chips' },
@@ -815,6 +854,9 @@ window.__ModuleLoader__.load({
           setListing(body)
           setPath(body.path)
         } catch (error) {
+          // Drop the previous listing: showing rows that belong to an earlier
+          // path while the new request failed would read as current data.
+          setListing(null)
           setFailure(apiMessage(error, t))
         } finally {
           setLoading(false)
@@ -869,6 +911,10 @@ window.__ModuleLoader__.load({
                   h('span', { className: 'dsh-ssh-server-text', title: entry.path }, entry.name),
                   h('span', null, formatBytes(entry.size)),
                   h('span', null, formatTime(entry.modified))))),
+        listing !== null && listing.truncated
+          ? h('div', { className: 'dsh-ssh-hint', style: { marginTop: 8 } },
+            t('files.truncated', { count: listing.truncatedLimit ?? 500 }))
+          : null,
         failure === null ? null : h('div', { className: 'dsh-ssh-banner', style: { marginTop: 10 } }, h('div', { className: 'dsh-ssh-banner-text' }, failure)))
     }
 
@@ -936,16 +982,24 @@ window.__ModuleLoader__.load({
         if (!alive.current) return
         setDialog(null)
         setSelectedId(body.server.id)
-        notify('success', t('msg.saved'))
+        notify(body.secretFailure === undefined ? 'success' : 'warn',
+          body.secretFailure === undefined
+            ? t('msg.saved')
+            : t('msg.clearSecretFailed', { code: body.secretFailure.code ?? 'FAILED' }))
         load()
       }
 
       const removeServer = async (server) => {
         try {
-          await request('remove', { id: server.id })
+          const body = await request('remove', { id: server.id })
           if (!alive.current) return
           setDialog(null)
-          notify('success', t('msg.removed'))
+          // A failed credential removal is not a failed deletion: the server is
+          // gone, so report the surviving secret instead of a plain success.
+          notify(body.secretFailure === undefined ? 'success' : 'warn',
+            body.secretFailure === undefined
+              ? t('msg.removed')
+              : t('msg.removedSecretFailed', { code: body.secretFailure.code ?? 'FAILED' }))
           load()
         } catch (error) {
           notify('error', apiMessage(error, t))
