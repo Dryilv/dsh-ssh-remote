@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Remote servers",
+    "description": "Manage SSH hosts in a sidebar panel and let the agent run commands, browse, and transfer files on them."
+  }
+}
