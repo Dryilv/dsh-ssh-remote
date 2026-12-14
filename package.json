@@ -1,8 +1,27 @@
 {
-  "name": "@local/dsh-ssh-remote",
+  "name": "@yilv/dsh-ssh-remote",
   "version": "0.1.3",
-  "private": true,
   "description": "Remote servers over SSH: a sidebar panel to manage hosts, and agent tools that run commands and move files on them.",
+  "license": "MIT",
+  "author": "yilv",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dryilv/dsh-ssh-remote.git"
+  },
+  "homepage": "https://github.com/Dryilv/dsh-ssh-remote#readme",
+  "bugs": {
+    "url": "https://github.com/Dryilv/dsh-ssh-remote/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "ssh",
+    "remote"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "main": "index.js",
   "exports": {

@@ -29,7 +29,7 @@ Override the directory with the row's `dataDir` config when you want the data el
 
 ```yaml
 - id: ssh-remote
-  name: '@local/dsh-ssh-remote'
+  name: '@yilv/dsh-ssh-remote'
   config:
     dataDir: D:/dsh-data/ssh-remote
 ```
