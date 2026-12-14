@@ -59,7 +59,7 @@ Disable the plugin in **Settings → Plugins**. The sidebar entry, the page, and
 
 ```
 index.js          plugin entry: config, store, tool and route registration
-client.js         browser half: sidebar entry, panel page, styles, zh/en dictionaries
+client.js         browser half: sidebar entry, panel page, zh/en dictionaries; styles ride the module registration meta
 lib/store.js      data/servers.json and data/known-hosts.json
 lib/secrets.js    credential-store records (passwords and passphrases)
 lib/ssh.js        ssh2 connections, command execution, SFTP, error codes
@@ -68,3 +68,5 @@ lib/api.js        POST /api/ssh-remote.api for the panel
 ```
 
 The bundle depends on `ssh2`, which resolves from this directory's own `node_modules`. Installing the directory as a `link:` package does not bring dependencies along, so run `npm install` here after cloning or moving it.
+
+Requires DeepSeek Harness `^0.3.0-rc.2` (`engines.dsh` in `package.json`). The agent tools declare `host: 'independent'` — each call reaches the machine named by its own `server` argument — so they keep working unchanged in sessions whose tool calls are bound to a selected execution host.

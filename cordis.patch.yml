@@ -1,3 +1,4 @@
 - insert:
     - id: ssh-remote
       name: '@local/dsh-ssh-remote'
+      config: {}

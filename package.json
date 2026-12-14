@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-ssh-remote",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "description": "Remote servers over SSH: a sidebar panel to manage hosts, and agent tools that run commands and move files on them.",
   "type": "module",
@@ -22,6 +22,9 @@
   ],
   "dependencies": {
     "ssh2": "^1.17.0"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
   },
   "dsh": {
     "bundle": {

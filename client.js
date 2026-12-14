@@ -1,5 +1,169 @@
+/* Panel styles offered through the registration `meta` below: the renderer
+   installs them while this module is materialized and removes them when the
+   module is evicted, so no <style> element is appended by hand. */
+const CSS = `
+    .dsh-ssh-root { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; gap: 14px; overflow: hidden;
+      padding: calc(var(--dsh-frame-top-clearance, 0px) + 20px) 24px 24px; color: var(--dsw-alias-label-primary); font-size: 13px; line-height: 1.5;
+      color-scheme: light dark; }
+    .dsh-ssh-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex: 0 0 auto; }
+    .dsh-ssh-title { margin: 0; font-size: 20px; font-weight: 500; line-height: 28px; }
+    .dsh-ssh-subtitle { margin: 4px 0 0; color: var(--dsw-alias-label-secondary); font-size: 13px; line-height: 20px; max-width: 660px; }
+    .dsh-ssh-header-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .dsh-ssh-body { display: flex; gap: 16px; flex: 1 1 auto; min-height: 0; }
+    .dsh-ssh-list { display: flex; flex-direction: column; gap: 6px; width: 268px; flex: 0 0 268px; overflow-y: auto; padding-right: 4px; }
+    .dsh-ssh-list-label { font-size: 11px; color: var(--dsw-alias-label-secondary); text-transform: uppercase; letter-spacing: 0.04em; padding: 0 2px 2px; }
+    .dsh-ssh-server { display: block; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; color: inherit; font: inherit;
+      border: 0.5px solid var(--dsw-alias-border-l2); background: var(--dsw-alias-bg-layer-1); border-radius: var(--dsw-radius-sm); padding: 9px 11px;
+      transition: background-color 120ms ease, border-color 120ms ease; }
+    @media (hover: hover) {
+      .dsh-ssh-server:hover { border-color: var(--dsw-alias-border-l3); background: var(--dsw-alias-interactive-bg-hover); }
+    }
+    .dsh-ssh-server:active { background: var(--dsw-alias-interactive-bg-active); }
+    .dsh-ssh-server[data-active="true"] { border-color: var(--dsw-alias-brand-primary);
+      background: color-mix(in srgb, var(--dsw-alias-brand-primary) 8%, var(--dsw-alias-bg-layer-1)); }
+    .dsh-ssh-server:focus-visible { outline: none; background: var(--dsw-alias-interactive-bg-hover);
+      box-shadow: inset 0 0 0 2px var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); }
+    .dsh-ssh-server-name { display: flex; align-items: center; gap: 6px; font-weight: 500; font-size: 13px; line-height: 20px; }
+    .dsh-ssh-server-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dsh-ssh-server-meta { margin-top: 2px; color: var(--dsw-alias-label-secondary); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dsh-ssh-dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; background: var(--dsw-alias-state-idle-primary); }
+    .dsh-ssh-dot[data-tone="ok"] { background: var(--dsw-alias-state-success-primary); }
+    .dsh-ssh-dot[data-tone="error"] { background: var(--dsw-alias-state-error-primary); }
+    .dsh-ssh-dot[data-tone="busy"] { background: var(--dsw-alias-state-warn-primary); }
+    .dsh-ssh-detail { display: flex; flex-direction: column; gap: 14px; flex: 1 1 auto; min-width: 0; overflow-y: auto; padding-right: 4px; }
+    .dsh-ssh-card { border: 0.5px solid var(--dsw-alias-border-l2); background: var(--dsw-alias-bg-layer-1); border-radius: var(--dsw-radius-md); padding: 13px 15px; }
+    .dsh-ssh-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .dsh-ssh-card-title { font-size: 14px; line-height: 22px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+    .dsh-ssh-card-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .dsh-ssh-card-actions .dsh-ssh-input { width: 220px; }
+    .dsh-ssh-grid { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 6px 12px; font-size: 12.5px; align-items: baseline; }
+    .dsh-ssh-grid-label { color: var(--dsw-alias-label-secondary); }
+    .dsh-ssh-grid-value { min-width: 0; overflow-wrap: anywhere; }
+    .dsh-ssh-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 11.5px; }
+    .dsh-ssh-btn { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      height: 36px; padding: 0 14px; border: 0.5px solid transparent; border-radius: var(--dsw-radius-md);
+      background: transparent; color: var(--dsw-alias-label-primary);
+      font: inherit; font-size: 14px; line-height: 22px; cursor: pointer; white-space: nowrap;
+      transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease; }
+    .dsh-ssh-btn[data-variant="default"] { border-color: var(--dsw-alias-border-l3); }
+    @media (hover: hover) {
+      .dsh-ssh-btn:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover-solid, var(--dsw-alias-interactive-bg-hover)); }
+    }
+    .dsh-ssh-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); }
+    .dsh-ssh-btn:disabled { opacity: 0.4; cursor: default; }
+    .dsh-ssh-btn[data-variant="primary"] { border-color: transparent;
+      background: var(--dsw-alias-button-primary-fill, var(--dsw-alias-brand-primary));
+      /* Filled-control copy follows the host convention: the foreground token inverts
+         with the scheme, so it reads on the fill in both light and dark themes. */
+      color: var(--dsw-alias-label-primary-foreground, var(--dsw-alias-bg-base)); font-weight: 500; }
+    @media (hover: hover) {
+      .dsh-ssh-btn[data-variant="primary"]:hover:not(:disabled) { background: var(--dsw-alias-button-primary-hover, color-mix(in srgb, var(--dsw-alias-brand-primary) 85%, var(--dsw-alias-bg-base))); }
+    }
+    .dsh-ssh-btn[data-variant="danger"] { border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 50%, transparent);
+      background: transparent; color: var(--dsw-alias-state-error-primary); }
+    @media (hover: hover) {
+      .dsh-ssh-btn[data-variant="danger"]:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover-danger, var(--dsw-alias-interactive-bg-hover)); }
+    }
+    .dsh-ssh-btn[data-size="sm"] { height: 28px; padding: 0 10px; border-radius: var(--dsw-radius-sm); font-size: 12px; line-height: 18px; }
+    .dsh-ssh-btn[data-variant="link"] { height: 28px; padding: 0 10px; border-color: transparent; border-radius: var(--dsw-radius-sm);
+      background: transparent; color: var(--dsw-alias-label-tertiary); font-size: 12px; line-height: 18px; }
+    @media (hover: hover) {
+      .dsh-ssh-btn[data-variant="link"]:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-secondary); }
+    }
+    .dsh-ssh-banner { display: flex; gap: 8px; align-items: flex-start; border-radius: var(--dsw-radius-sm); padding: 9px 12px; font-size: 12.5px;
+      border: 0.5px solid var(--dsw-alias-state-error-primary); background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 10%, transparent); }
+    .dsh-ssh-banner[data-tone="info"] { border-color: var(--dsw-alias-border-l2); background: var(--dsw-alias-bg-layer-2); }
+    .dsh-ssh-banner-text { min-width: 0; overflow-wrap: anywhere; }
+    .dsh-ssh-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .dsh-ssh-field-row { display: flex; gap: 10px; }
+    .dsh-ssh-field-row > .dsh-ssh-field { flex: 1 1 auto; min-width: 0; }
+    .dsh-ssh-field-label { font-size: 12px; line-height: 18px; font-weight: 500; color: var(--dsw-alias-label-secondary); }
+    .dsh-ssh-input, .dsh-ssh-textarea, .dsh-ssh-select { box-sizing: border-box; width: 100%;
+      border: 0.5px solid var(--dsw-alias-border-l4); border-radius: var(--dsw-radius-md);
+      background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary);
+      font: inherit; font-size: 14px; line-height: 22px; outline: none;
+      transition: border-color 120ms ease, box-shadow 120ms ease; }
+    .dsh-ssh-input, .dsh-ssh-select { height: 32px; padding: 0 10px; }
+    .dsh-ssh-textarea { min-height: 66px; padding: 8px 10px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.5; }
+    .dsh-ssh-input::placeholder, .dsh-ssh-textarea::placeholder { color: var(--dsw-alias-label-dimmed); }
+    .dsh-ssh-input:focus, .dsh-ssh-textarea:focus, .dsh-ssh-select:focus { outline: none; border-color: var(--dsw-alias-state-business-primary); }
+    .dsh-ssh-input:disabled, .dsh-ssh-textarea:disabled, .dsh-ssh-select:disabled { opacity: 0.6; cursor: default; }
+    /* Native dropdown dressed as a text field: the OS arrow (flush against the
+       right edge) is replaced with the shared 12px caption chevron, a literal
+       gray both themes resolve since data-URI SVGs cannot read CSS variables. */
+    .dsh-ssh-select { appearance: none; -webkit-appearance: none; max-width: 240px; padding-right: 32px; cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%2381858C' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 12px center; background-size: 12px 12px; }
+    .dsh-ssh-hint { font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-tertiary); }
+    .dsh-ssh-error-text { font-size: 12px; line-height: 18px; color: var(--dsw-alias-state-error-primary); overflow-wrap: anywhere; }
+    .dsh-ssh-row-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .dsh-ssh-output { border: 0.5px solid var(--dsw-alias-border-l1); border-radius: var(--dsw-radius-sm); background: var(--dsw-alias-bg-layer-2); padding: 9px 11px;
+      max-height: 260px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.55; margin: 0; }
+    .dsh-ssh-output[data-tone="error"] { border-color: var(--dsw-alias-state-error-primary); }
+    .dsh-ssh-chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0 6px; font-size: 11.5px; color: var(--dsw-alias-label-secondary); }
+    .dsh-ssh-chip { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; border: 0.5px solid var(--dsw-alias-border-l2);
+      padding: 1px 8px; font-size: 11px; }
+    .dsh-ssh-chip[data-tone="ok"] { color: var(--dsw-alias-state-success-primary); border-color: color-mix(in srgb, var(--dsw-alias-state-success-primary) 45%, transparent); }
+    .dsh-ssh-chip[data-tone="error"] { color: var(--dsw-alias-state-error-primary); border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 45%, transparent); }
+    .dsh-ssh-files { display: flex; flex-direction: column; gap: 2px; max-height: 230px; overflow-y: auto; margin-top: 8px; }
+    .dsh-ssh-file-row { display: grid; grid-template-columns: 20px minmax(0, 1fr) 88px 140px; gap: 8px; align-items: center;
+      padding: 4px 6px; border-radius: var(--dsw-radius-sm); border: none; background: transparent; color: inherit; font: inherit; font-size: 12px; text-align: left; }
+    button.dsh-ssh-file-row { cursor: pointer; }
+    @media (hover: hover) {
+      button.dsh-ssh-file-row:hover { background: var(--dsw-alias-interactive-bg-hover); }
+    }
+    button.dsh-ssh-file-row:active { background: var(--dsw-alias-interactive-bg-active); }
+    button.dsh-ssh-file-row:focus-visible { outline: none; background: var(--dsw-alias-interactive-bg-hover);
+      box-shadow: inset 0 0 0 2px var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); }
+    .dsh-ssh-file-row[data-head="true"] { color: var(--dsw-alias-label-secondary); font-size: 11px; border-bottom: 0.5px solid var(--dsw-alias-border-l1); border-radius: 0; }
+    /* Deliberate: empty states keep a visible 1px dashed boundary instead of a hairline. */
+    .dsh-ssh-empty { border: 1px dashed var(--dsw-alias-border-l2); border-radius: var(--dsw-radius-md); padding: 28px 24px; text-align: center; }
+    .dsh-ssh-empty-title { font-size: 14px; line-height: 22px; font-weight: 500; margin-bottom: 6px; }
+    .dsh-ssh-empty-text { font-size: 12.5px; color: var(--dsw-alias-label-secondary); max-width: 560px; margin: 0 auto 14px; }
+    .dsh-ssh-center { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      color: var(--dsw-alias-label-secondary); border: 1px dashed var(--dsw-alias-border-l1); border-radius: var(--dsw-radius-md); padding: 32px; text-align: center; }
+    .dsh-ssh-overlay { position: fixed; inset: 0; z-index: 1200; display: flex; align-items: flex-start; justify-content: center;
+      padding: 68px 16px 24px; overflow-y: auto; background: var(--dsw-alias-bg-mask-3, rgba(0, 0, 0, 0.42)); }
+    .dsh-ssh-modal { width: 520px; max-width: 100%; box-sizing: border-box; border-radius: var(--dsw-radius-lg); padding: 18px 20px 16px;
+      border: 0.5px solid var(--dsw-alias-border-l1); background: var(--dsw-alias-bg-layer-1); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28); }
+    .dsh-ssh-modal-title { font-size: 14px; line-height: 22px; font-weight: 500; margin: 0 0 4px; }
+    .dsh-ssh-modal-sub { font-size: 12.5px; color: var(--dsw-alias-label-secondary); margin: 0 0 14px; overflow-wrap: anywhere; }
+    .dsh-ssh-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    /* Two-option picker (auth method): a module-fill track with a filled
+       selected pill, following the host chip/selector treatment. */
+    .dsh-ssh-segment { display: inline-flex; gap: 2px; padding: 2px; border: none; border-radius: var(--dsw-radius-md);
+      background: var(--dsw-alias-bg-module-platform, var(--dsw-alias-bg-layer-2)); }
+    .dsh-ssh-segment button { border: none; background: transparent; color: var(--dsw-alias-label-secondary);
+      font: inherit; font-size: 13px; line-height: 20px; padding: 4px 12px; border-radius: var(--dsw-radius-sm); cursor: pointer;
+      transition: background-color 120ms ease, color 120ms ease; }
+    @media (hover: hover) {
+      .dsh-ssh-segment button:hover:not([data-active="true"]):not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }
+    }
+    .dsh-ssh-segment button[data-active="true"] { background: var(--dsw-alias-button-primary-fill, var(--dsw-alias-brand-primary));
+      color: var(--dsw-alias-label-primary-foreground, var(--dsw-alias-bg-base)); font-weight: 500; }
+    .dsh-ssh-segment button:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); }
+    .dsh-ssh-segment button:disabled { opacity: 0.4; cursor: default; }
+    .dsh-ssh-toast { position: fixed; right: 24px; bottom: 24px; z-index: 1300; max-width: 420px; border-radius: var(--dsw-radius-sm); padding: 9px 13px;
+      font-size: 12.5px; border: 0.5px solid var(--dsw-alias-border-l2); background: var(--dsw-alias-bg-layer-1); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22); }
+    .dsh-ssh-toast[data-tone="success"] { border-color: color-mix(in srgb, var(--dsw-alias-state-success-primary) 55%, transparent); }
+    .dsh-ssh-toast[data-tone="error"] { border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 55%, transparent); }
+    .dsh-ssh-toast[data-tone="warn"] { border-color: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 55%, transparent); }
+    @media (prefers-reduced-motion: reduce) {
+      .dsh-ssh-server, .dsh-ssh-btn, .dsh-ssh-segment button,
+      .dsh-ssh-input, .dsh-ssh-textarea, .dsh-ssh-select { transition: none; }
+    }
+    @media (max-width: 860px) {
+      .dsh-ssh-body { flex-direction: column; }
+      .dsh-ssh-list { width: auto; flex: 0 0 auto; max-height: 200px; }
+      .dsh-ssh-file-row { grid-template-columns: 20px minmax(0, 1fr) 70px; }
+      .dsh-ssh-file-row > :nth-child(4) { display: none; }
+    }
+`
+
 window.__ModuleLoader__.load({
   id: '@local/dsh-ssh-remote',
+  meta: () => ({ stylesheets: { 'client.css': { text: () => CSS } } }),
   factory(require) {
     const React = require('react')
     const h = React.createElement
@@ -222,165 +386,6 @@ window.__ModuleLoader__.load({
       'msg.errorCode': 'Error code: {code}',
     }
 
-    const CSS = `
-    .dsh-ssh-root { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; gap: 14px; overflow: hidden;
-      padding: calc(var(--dsh-frame-top-clearance, 0px) + 20px) 24px 24px; color: var(--dsw-alias-label-primary); font-size: 13px; line-height: 1.5;
-      color-scheme: light dark; }
-    .dsh-ssh-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex: 0 0 auto; }
-    .dsh-ssh-title { margin: 0; font-size: 20px; font-weight: 500; line-height: 28px; }
-    .dsh-ssh-subtitle { margin: 4px 0 0; color: var(--dsw-alias-label-secondary); font-size: 13px; line-height: 20px; max-width: 660px; }
-    .dsh-ssh-header-actions { display: flex; gap: 8px; flex-shrink: 0; }
-    .dsh-ssh-body { display: flex; gap: 16px; flex: 1 1 auto; min-height: 0; }
-    .dsh-ssh-list { display: flex; flex-direction: column; gap: 6px; width: 268px; flex: 0 0 268px; overflow-y: auto; padding-right: 4px; }
-    .dsh-ssh-list-label { font-size: 11px; color: var(--dsw-alias-label-secondary); text-transform: uppercase; letter-spacing: 0.04em; padding: 0 2px 2px; }
-    .dsh-ssh-server { display: block; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; color: inherit; font: inherit;
-      border: 0.5px solid var(--dsw-alias-border-l2); background: var(--dsw-alias-bg-layer-1); border-radius: var(--dsw-radius-sm); padding: 9px 11px;
-      transition: background-color 120ms ease, border-color 120ms ease; }
-    @media (hover: hover) {
-      .dsh-ssh-server:hover { border-color: var(--dsw-alias-border-l3); background: var(--dsw-alias-interactive-bg-hover); }
-    }
-    .dsh-ssh-server:active { background: var(--dsw-alias-interactive-bg-active); }
-    .dsh-ssh-server[data-active="true"] { border-color: var(--dsw-alias-brand-primary);
-      background: color-mix(in srgb, var(--dsw-alias-brand-primary) 8%, var(--dsw-alias-bg-layer-1)); }
-    .dsh-ssh-server:focus-visible { outline: none; background: var(--dsw-alias-interactive-bg-hover);
-      box-shadow: inset 0 0 0 2px var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); }
-    .dsh-ssh-server-name { display: flex; align-items: center; gap: 6px; font-weight: 500; font-size: 13px; line-height: 20px; }
-    .dsh-ssh-server-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .dsh-ssh-server-meta { margin-top: 2px; color: var(--dsw-alias-label-secondary); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .dsh-ssh-dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; background: var(--dsw-alias-state-idle-primary); }
-    .dsh-ssh-dot[data-tone="ok"] { background: var(--dsw-alias-state-success-primary); }
-    .dsh-ssh-dot[data-tone="error"] { background: var(--dsw-alias-state-error-primary); }
-    .dsh-ssh-dot[data-tone="busy"] { background: var(--dsw-alias-state-warn-primary); }
-    .dsh-ssh-detail { display: flex; flex-direction: column; gap: 14px; flex: 1 1 auto; min-width: 0; overflow-y: auto; padding-right: 4px; }
-    .dsh-ssh-card { border: 0.5px solid var(--dsw-alias-border-l2); background: var(--dsw-alias-bg-layer-1); border-radius: var(--dsw-radius-md); padding: 13px 15px; }
-    .dsh-ssh-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-    .dsh-ssh-card-title { font-size: 14px; line-height: 22px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
-    .dsh-ssh-card-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .dsh-ssh-card-actions .dsh-ssh-input { width: 220px; }
-    .dsh-ssh-grid { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 6px 12px; font-size: 12.5px; align-items: baseline; }
-    .dsh-ssh-grid-label { color: var(--dsw-alias-label-secondary); }
-    .dsh-ssh-grid-value { min-width: 0; overflow-wrap: anywhere; }
-    .dsh-ssh-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 11.5px; }
-    .dsh-ssh-btn { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-      height: 36px; padding: 0 14px; border: 0.5px solid transparent; border-radius: var(--dsw-radius-md);
-      background: transparent; color: var(--dsw-alias-label-primary);
-      font: inherit; font-size: 14px; line-height: 22px; cursor: pointer; white-space: nowrap;
-      transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease; }
-    .dsh-ssh-btn[data-variant="default"] { border-color: var(--dsw-alias-border-l3); }
-    @media (hover: hover) {
-      .dsh-ssh-btn:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover-solid, var(--dsw-alias-interactive-bg-hover)); }
-    }
-    .dsh-ssh-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); }
-    .dsh-ssh-btn:disabled { opacity: 0.4; cursor: default; }
-    .dsh-ssh-btn[data-variant="primary"] { border-color: transparent;
-      background: var(--dsw-alias-button-primary-fill, var(--dsw-alias-brand-primary));
-      /* Filled-control copy follows the host convention: the foreground token inverts
-         with the scheme, so it reads on the fill in both light and dark themes. */
-      color: var(--dsw-alias-label-primary-foreground, var(--dsw-alias-bg-base)); font-weight: 500; }
-    @media (hover: hover) {
-      .dsh-ssh-btn[data-variant="primary"]:hover:not(:disabled) { background: var(--dsw-alias-button-primary-hover, color-mix(in srgb, var(--dsw-alias-brand-primary) 85%, var(--dsw-alias-bg-base))); }
-    }
-    .dsh-ssh-btn[data-variant="danger"] { border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 50%, transparent);
-      background: transparent; color: var(--dsw-alias-state-error-primary); }
-    @media (hover: hover) {
-      .dsh-ssh-btn[data-variant="danger"]:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover-danger, var(--dsw-alias-interactive-bg-hover)); }
-    }
-    .dsh-ssh-btn[data-size="sm"] { height: 28px; padding: 0 10px; border-radius: var(--dsw-radius-sm); font-size: 12px; line-height: 18px; }
-    .dsh-ssh-btn[data-variant="link"] { height: 28px; padding: 0 10px; border-color: transparent; border-radius: var(--dsw-radius-sm);
-      background: transparent; color: var(--dsw-alias-label-tertiary); font-size: 12px; line-height: 18px; }
-    @media (hover: hover) {
-      .dsh-ssh-btn[data-variant="link"]:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-secondary); }
-    }
-    .dsh-ssh-banner { display: flex; gap: 8px; align-items: flex-start; border-radius: var(--dsw-radius-sm); padding: 9px 12px; font-size: 12.5px;
-      border: 0.5px solid var(--dsw-alias-state-error-primary); background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 10%, transparent); }
-    .dsh-ssh-banner[data-tone="info"] { border-color: var(--dsw-alias-border-l2); background: var(--dsw-alias-bg-layer-2); }
-    .dsh-ssh-banner-text { min-width: 0; overflow-wrap: anywhere; }
-    .dsh-ssh-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
-    .dsh-ssh-field-row { display: flex; gap: 10px; }
-    .dsh-ssh-field-row > .dsh-ssh-field { flex: 1 1 auto; min-width: 0; }
-    .dsh-ssh-field-label { font-size: 12px; line-height: 18px; font-weight: 500; color: var(--dsw-alias-label-secondary); }
-    .dsh-ssh-input, .dsh-ssh-textarea, .dsh-ssh-select { box-sizing: border-box; width: 100%;
-      border: 0.5px solid var(--dsw-alias-border-l4); border-radius: var(--dsw-radius-md);
-      background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary);
-      font: inherit; font-size: 14px; line-height: 22px; outline: none;
-      transition: border-color 120ms ease, box-shadow 120ms ease; }
-    .dsh-ssh-input, .dsh-ssh-select { height: 32px; padding: 0 10px; }
-    .dsh-ssh-textarea { min-height: 66px; padding: 8px 10px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.5; }
-    .dsh-ssh-input::placeholder, .dsh-ssh-textarea::placeholder { color: var(--dsw-alias-label-dimmed); }
-    .dsh-ssh-input:focus, .dsh-ssh-textarea:focus, .dsh-ssh-select:focus { outline: none; border-color: var(--dsw-alias-state-business-primary); }
-    .dsh-ssh-input:disabled, .dsh-ssh-textarea:disabled, .dsh-ssh-select:disabled { opacity: 0.6; cursor: default; }
-    /* Native dropdown dressed as a text field: the OS arrow (flush against the
-       right edge) is replaced with the shared 12px caption chevron, a literal
-       gray both themes resolve since data-URI SVGs cannot read CSS variables. */
-    .dsh-ssh-select { appearance: none; -webkit-appearance: none; max-width: 240px; padding-right: 32px; cursor: pointer;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%2381858C' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right 12px center; background-size: 12px 12px; }
-    .dsh-ssh-hint { font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-tertiary); }
-    .dsh-ssh-error-text { font-size: 12px; line-height: 18px; color: var(--dsw-alias-state-error-primary); overflow-wrap: anywhere; }
-    .dsh-ssh-row-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .dsh-ssh-output { border: 0.5px solid var(--dsw-alias-border-l1); border-radius: var(--dsw-radius-sm); background: var(--dsw-alias-bg-layer-2); padding: 9px 11px;
-      max-height: 260px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.55; margin: 0; }
-    .dsh-ssh-output[data-tone="error"] { border-color: var(--dsw-alias-state-error-primary); }
-    .dsh-ssh-chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0 6px; font-size: 11.5px; color: var(--dsw-alias-label-secondary); }
-    .dsh-ssh-chip { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; border: 0.5px solid var(--dsw-alias-border-l2);
-      padding: 1px 8px; font-size: 11px; }
-    .dsh-ssh-chip[data-tone="ok"] { color: var(--dsw-alias-state-success-primary); border-color: color-mix(in srgb, var(--dsw-alias-state-success-primary) 45%, transparent); }
-    .dsh-ssh-chip[data-tone="error"] { color: var(--dsw-alias-state-error-primary); border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 45%, transparent); }
-    .dsh-ssh-files { display: flex; flex-direction: column; gap: 2px; max-height: 230px; overflow-y: auto; margin-top: 8px; }
-    .dsh-ssh-file-row { display: grid; grid-template-columns: 20px minmax(0, 1fr) 88px 140px; gap: 8px; align-items: center;
-      padding: 4px 6px; border-radius: var(--dsw-radius-sm); border: none; background: transparent; color: inherit; font: inherit; font-size: 12px; text-align: left; }
-    button.dsh-ssh-file-row { cursor: pointer; }
-    @media (hover: hover) {
-      button.dsh-ssh-file-row:hover { background: var(--dsw-alias-interactive-bg-hover); }
-    }
-    button.dsh-ssh-file-row:active { background: var(--dsw-alias-interactive-bg-active); }
-    button.dsh-ssh-file-row:focus-visible { outline: none; background: var(--dsw-alias-interactive-bg-hover);
-      box-shadow: inset 0 0 0 2px var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); }
-    .dsh-ssh-file-row[data-head="true"] { color: var(--dsw-alias-label-secondary); font-size: 11px; border-bottom: 0.5px solid var(--dsw-alias-border-l1); border-radius: 0; }
-    /* Deliberate: empty states keep a visible 1px dashed boundary instead of a hairline. */
-    .dsh-ssh-empty { border: 1px dashed var(--dsw-alias-border-l2); border-radius: var(--dsw-radius-md); padding: 28px 24px; text-align: center; }
-    .dsh-ssh-empty-title { font-size: 14px; line-height: 22px; font-weight: 500; margin-bottom: 6px; }
-    .dsh-ssh-empty-text { font-size: 12.5px; color: var(--dsw-alias-label-secondary); max-width: 560px; margin: 0 auto 14px; }
-    .dsh-ssh-center { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-      color: var(--dsw-alias-label-secondary); border: 1px dashed var(--dsw-alias-border-l1); border-radius: var(--dsw-radius-md); padding: 32px; text-align: center; }
-    .dsh-ssh-overlay { position: fixed; inset: 0; z-index: 1200; display: flex; align-items: flex-start; justify-content: center;
-      padding: 68px 16px 24px; overflow-y: auto; background: var(--dsw-alias-bg-mask-3, rgba(0, 0, 0, 0.42)); }
-    .dsh-ssh-modal { width: 520px; max-width: 100%; box-sizing: border-box; border-radius: var(--dsw-radius-lg); padding: 18px 20px 16px;
-      border: 0.5px solid var(--dsw-alias-border-l1); background: var(--dsw-alias-bg-layer-1); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28); }
-    .dsh-ssh-modal-title { font-size: 14px; line-height: 22px; font-weight: 500; margin: 0 0 4px; }
-    .dsh-ssh-modal-sub { font-size: 12.5px; color: var(--dsw-alias-label-secondary); margin: 0 0 14px; overflow-wrap: anywhere; }
-    .dsh-ssh-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-    /* Two-option picker (auth method): a module-fill track with a filled
-       selected pill, following the host chip/selector treatment. */
-    .dsh-ssh-segment { display: inline-flex; gap: 2px; padding: 2px; border: none; border-radius: var(--dsw-radius-md);
-      background: var(--dsw-alias-bg-module-platform, var(--dsw-alias-bg-layer-2)); }
-    .dsh-ssh-segment button { border: none; background: transparent; color: var(--dsw-alias-label-secondary);
-      font: inherit; font-size: 13px; line-height: 20px; padding: 4px 12px; border-radius: var(--dsw-radius-sm); cursor: pointer;
-      transition: background-color 120ms ease, color 120ms ease; }
-    @media (hover: hover) {
-      .dsh-ssh-segment button:hover:not([data-active="true"]):not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }
-    }
-    .dsh-ssh-segment button[data-active="true"] { background: var(--dsw-alias-button-primary-fill, var(--dsw-alias-brand-primary));
-      color: var(--dsw-alias-label-primary-foreground, var(--dsw-alias-bg-base)); font-weight: 500; }
-    .dsh-ssh-segment button:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); }
-    .dsh-ssh-segment button:disabled { opacity: 0.4; cursor: default; }
-    .dsh-ssh-toast { position: fixed; right: 24px; bottom: 24px; z-index: 1300; max-width: 420px; border-radius: var(--dsw-radius-sm); padding: 9px 13px;
-      font-size: 12.5px; border: 0.5px solid var(--dsw-alias-border-l2); background: var(--dsw-alias-bg-layer-1); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22); }
-    .dsh-ssh-toast[data-tone="success"] { border-color: color-mix(in srgb, var(--dsw-alias-state-success-primary) 55%, transparent); }
-    .dsh-ssh-toast[data-tone="error"] { border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 55%, transparent); }
-    .dsh-ssh-toast[data-tone="warn"] { border-color: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 55%, transparent); }
-    @media (prefers-reduced-motion: reduce) {
-      .dsh-ssh-server, .dsh-ssh-btn, .dsh-ssh-segment button,
-      .dsh-ssh-input, .dsh-ssh-textarea, .dsh-ssh-select { transition: none; }
-    }
-    @media (max-width: 860px) {
-      .dsh-ssh-body { flex-direction: column; }
-      .dsh-ssh-list { width: auto; flex: 0 0 auto; max-height: 200px; }
-      .dsh-ssh-file-row { grid-template-columns: 20px minmax(0, 1fr) 70px; }
-      .dsh-ssh-file-row > :nth-child(4) { display: none; }
-    }
-    `
 
     /** A one-line API failure with its machine code. */
     function ApiError(code, message) {
@@ -1114,13 +1119,6 @@ window.__ModuleLoader__.load({
       inject: ['slots', 'locale'],
       apply(ctx) {
         ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'ssh-remote: dictionaries')
-        ctx.effect(() => {
-          const style = document.createElement('style')
-          style.setAttribute('data-dsh-ssh-remote', '')
-          style.textContent = CSS
-          document.head.append(style)
-          return () => style.remove()
-        }, 'ssh-remote: styles')
         const t = ctx.locale.bind(NS)
         ctx.slots.inject('main', () => ctx.slots.register({
           name: 'main',
