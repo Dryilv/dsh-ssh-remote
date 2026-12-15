@@ -1,6 +1,11 @@
 /* Panel styles offered through the registration `meta` below: the renderer
    installs them while this module is materialized and removes them when the
-   module is evicted, so no <style> element is appended by hand. */
+   module is evicted, so no <style> element is appended by hand.
+   The registration sits in a block on purpose: this bundle runs as a classic
+   script, so a top-level `const CSS` would join the page's shared global
+   lexical scope, and a second declaration of that name -- another plugin, or
+   a second revision of this bundle -- would abort the other script. */
+{
 const CSS = `
     .dsh-ssh-root { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; gap: 14px; overflow: hidden;
       padding: calc(var(--dsh-frame-top-clearance, 0px) + 20px) 24px 24px; color: var(--dsw-alias-label-primary); font-size: 13px; line-height: 1.5;
@@ -1137,3 +1142,4 @@ window.__ModuleLoader__.load({
     }
   },
 })
+}
