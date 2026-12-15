@@ -162,7 +162,7 @@ const CSS = `
 `
 
 window.__ModuleLoader__.load({
-  id: '@local/dsh-ssh-remote',
+  id: '@yilv/dsh-ssh-remote',
   meta: () => ({ stylesheets: { 'client.css': { text: () => CSS } } }),
   factory(require) {
     const React = require('react')
